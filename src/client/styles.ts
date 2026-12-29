@@ -61,6 +61,14 @@ export const CSS = `
   width: auto;
   cursor: pointer;
 }
+/* 下拉展开的选项列表：option 只继承到文字色，背景仍是 UA 默认白底，
+   深色主题下白字白底、只有焦点项能看清（issue #1 的报告）。
+   与确认对话框、提示条同一做法：实心面用系统色 Canvas / CanvasText，
+   由浏览器按当前主题解析，亮暗主题下都可读。 */
+.dshm-select option {
+  background: Canvas;
+  color: CanvasText;
+}
 /* 正文搜索框：占满一行，与工具条里其它控件同高。 */
 .dshm-search {
   box-sizing: border-box;
